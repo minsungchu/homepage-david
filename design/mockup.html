@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>homepage-david — 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --v50:#F5F3FF; --v100:#EDE9FE; --v200:#DDD6FE; --v300:#C4B5FD; --v400:#A78BFA;
+    --v500:#8B5CF6; --v600:#7C3AED; --v700:#6D28D9; --v800:#5B21B6; --v900:#4C1D95;
+    --ink:#1E1B2E; --muted:#6B6880; --line:#E7E4F0; --bg:#FBFAFF;
+    --hanja:#C026D3; --english:#4F46E5; --math:#0D9488;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Pretendard, "Apple SD Gothic Neo", sans-serif; background:#E9E6F2; color:var(--ink); padding:48px; }
+  .label { font-size:14px; font-weight:700; color:var(--v800); margin:0 0 12px 4px; letter-spacing:.02em; }
+  .board { width:1280px; background:var(--bg); border-radius:16px; overflow:hidden; margin-bottom:64px; box-shadow:0 10px 40px rgba(76,29,149,.12); }
+
+  /* nav */
+  .nav { height:72px; display:flex; align-items:center; justify-content:space-between; padding:0 48px; background:#fff; border-bottom:1px solid var(--line); }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--v900); }
+  .logo i { width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,var(--v500),var(--v800)); display:block; }
+  .menu { display:flex; gap:8px; }
+  .menu a { padding:10px 16px; border-radius:999px; font-size:15px; font-weight:600; color:var(--muted); text-decoration:none; }
+  .menu a.on { background:var(--v100); color:var(--v800); }
+
+  .page { padding:48px; }
+  .eyebrow { font-size:13px; font-weight:700; color:var(--v600); letter-spacing:.08em; }
+  h1 { font-size:36px; font-weight:800; margin:8px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:22px; font-weight:800; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size:16px; }
+
+  /* home */
+  .hero { background:linear-gradient(135deg,var(--v700),var(--v900)); color:#fff; padding:64px 48px; position:relative; overflow:hidden; }
+  .hero h1 { font-size:44px; color:#fff; }
+  .hero .sub { color:var(--v200); font-size:18px; }
+  .hero::after { content:""; position:absolute; right:-80px; top:-80px; width:360px; height:360px; border-radius:50%; background:rgba(196,181,253,.18); }
+  .stats { display:flex; gap:16px; margin-top:32px; }
+  .stat { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:16px 20px; min-width:150px; }
+  .stat b { display:block; font-size:28px; }
+  .stat span { font-size:13px; color:var(--v200); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card h3 { font-size:18px; font-weight:800; margin:12px 0 6px; }
+  .card p { color:var(--muted); font-size:14px; line-height:1.6; }
+  .icon { width:44px; height:44px; border-radius:12px; background:var(--v100); color:var(--v700); display:grid; place-items:center; font-weight:800; font-size:18px; }
+  .more { margin-top:16px; font-size:14px; font-weight:700; color:var(--v600); }
+
+  /* curriculum */
+  .seg { display:flex; gap:6px; background:var(--v100); padding:6px; border-radius:14px; width:max-content; margin-top:28px; }
+  .seg span { padding:10px 18px; border-radius:10px; font-weight:700; font-size:15px; color:var(--v800); }
+  .seg span.on { background:var(--v600); color:#fff; box-shadow:0 2px 8px rgba(124,58,237,.35); }
+  .chips { display:flex; gap:8px; margin-top:16px; }
+  .chip { padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:14px; font-weight:600; color:var(--muted); }
+  .chip.on { border-color:var(--v400); color:var(--v700); background:var(--v50); }
+  .subject { margin-top:40px; }
+  .subject-head { display:flex; align-items:baseline; gap:12px; padding-bottom:12px; border-bottom:2px solid var(--v100); }
+  .subject-head small { color:var(--muted); font-size:14px; }
+  .books { display:grid; grid-template-columns:repeat(6,1fr); gap:20px; margin-top:20px; }
+  .book .cover { aspect-ratio:3/4.2; border-radius:8px 12px 12px 8px; position:relative; padding:14px; color:#fff; font-weight:800; font-size:15px; line-height:1.3; display:flex; align-items:flex-end; box-shadow:0 6px 16px rgba(76,29,149,.18), inset 6px 0 0 rgba(0,0,0,.12); }
+  .book .cover em { position:absolute; top:12px; left:14px; font-style:normal; font-size:11px; font-weight:600; opacity:.8; }
+  .book .t { font-size:15px; font-weight:700; margin-top:12px; }
+  .book .m { font-size:13px; color:var(--muted); margin-top:4px; }
+  .c1{background:linear-gradient(160deg,#8B5CF6,#5B21B6)} .c2{background:linear-gradient(160deg,#A78BFA,#6D28D9)}
+  .c3{background:linear-gradient(160deg,#C084FC,#7E22CE)} .c4{background:linear-gradient(160deg,#818CF8,#4338CA)}
+  .c5{background:linear-gradient(160deg,#F0ABFC,#A21CAF)} .c6{background:linear-gradient(160deg,#5EEAD4,#0F766E)}
+
+  /* exams */
+  .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px; }
+  .sum { border-radius:16px; padding:24px; background:#fff; border:1px solid var(--line); position:relative; overflow:hidden; }
+  .sum::before { content:""; position:absolute; left:0; top:0; bottom:0; width:6px; }
+  .sum.h::before{background:var(--hanja)} .sum.e::before{background:var(--english)} .sum.m::before{background:var(--math)}
+  .sum .k { font-size:14px; font-weight:700; color:var(--muted); }
+  .sum .v { font-size:30px; font-weight:800; margin-top:8px; }
+  .sum .d { font-size:13px; color:var(--muted); margin-top:6px; }
+  table { width:100%; border-collapse:collapse; margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  th { text-align:left; font-size:13px; color:var(--muted); font-weight:700; padding:14px 20px; background:var(--v50); border-bottom:1px solid var(--line); }
+  td { padding:16px 20px; font-size:15px; border-bottom:1px solid var(--line); }
+  tr:last-child td { border-bottom:0; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; color:#fff; }
+  .b-h{background:var(--hanja)} .b-e{background:var(--english)} .b-m{background:var(--math)}
+  .pass { color:var(--v700); font-weight:700; }
+  .tl { font-size:13px; color:var(--v600); font-weight:600; }
+
+  /* timeline */
+  .chart { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; margin-top:28px; }
+  .legend { display:flex; gap:20px; font-size:13px; color:var(--muted); font-weight:600; }
+  .legend span { display:flex; align-items:center; gap:6px; }
+  .years { display:grid; grid-template-columns:120px 1fr; gap:0; margin-top:40px; }
+  .year { font-size:28px; font-weight:800; color:var(--v700); padding-top:4px; }
+  .events { border-left:2px solid var(--v200); padding:0 0 32px 28px; }
+  .ev { position:relative; padding:12px 0; display:flex; gap:16px; align-items:baseline; }
+  .ev::before { content:""; position:absolute; left:-36px; top:18px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid var(--v500); }
+  .ev .date { font-size:13px; color:var(--muted); width:56px; font-weight:600; }
+  .ev .what { font-size:15px; font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- 1. HOME -->
+<p class="label">01 — 홈</p>
+<section class="board">
+  <nav class="nav"><div class="logo"><i></i>David's Homeschool</div>
+    <div class="menu"><a class="on">홈</a><a>커리큘럼</a><a>시험평가</a><a>연혁</a></div></nav>
+  <div class="hero">
+    <div class="eyebrow" style="color:var(--v300)">HOMESCHOOL JOURNAL</div>
+    <h1>배움이 쌓여가는 기록</h1>
+    <p class="sub">교과 과정, 시험, 취미와 경험까지 — 홈스쿨의 모든 순간을 모아둡니다.</p>
+    <div class="stats">
+      <div class="stat"><b>5년차</b><span>2022년 3월 시작</span></div>
+      <div class="stat"><b>48권</b><span>커리큘럼 도서</span></div>
+      <div class="stat"><b>8회</b><span>시험·자격 기록</span></div>
+    </div>
+  </div>
+  <div class="page">
+    <h2>둘러보기</h2>
+    <div class="grid3">
+      <div class="card"><div class="icon">冊</div><h3>커리큘럼</h3><p>학년·과목별로 사용한 교재를 책 표지와 함께 정리했어요.</p><div class="more">학년별 보기 →</div></div>
+      <div class="card"><div class="icon">✓</div><h3>시험평가</h3><p>한자 자격증, 영어 시험, 수학 시험 결과를 한눈에 확인해요.</p><div class="more">결과 보기 →</div></div>
+      <div class="card"><div class="icon">↗</div><h3>연혁</h3><p>해마다 이룬 것들을 우상향 그래프 위에 표시했어요.</p><div class="more">연혁 보기 →</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CURRICULUM -->
+<p class="label">02 — 커리큘럼 (학년 → 과목 → 도서)</p>
+<section class="board">
+  <nav class="nav"><div class="logo"><i></i>David's Homeschool</div>
+    <div class="menu"><a>홈</a><a class="on">커리큘럼</a><a>시험평가</a><a>연혁</a></div></nav>
+  <div class="page">
+    <div class="eyebrow">CURRICULUM</div>
+    <h1>교과 과정 커리큘럼</h1>
+    <p class="sub">학년을 고르면 과목별로 사용한 교재가 표시됩니다.</p>
+    <div class="seg"><span>1학년</span><span>2학년</span><span class="on">3학년</span><span>4학년</span><span>5학년</span><span>6학년</span></div>
+    <div class="chips"><span class="chip on">전체</span><span class="chip">국어</span><span class="chip">수학</span><span class="chip">영어</span><span class="chip">과학</span><span class="chip">한자</span></div>
+
+    <div class="subject">
+      <div class="subject-head"><h2>수학</h2><small>4권</small></div>
+      <div class="books">
+        <div class="book"><div class="cover c1"><em>예시출판</em>초등 수학 3-1</div><div class="t">초등 수학 3-1</div><div class="m">김저자 · 예시출판</div></div>
+        <div class="book"><div class="cover c2"><em>예시출판</em>초등 수학 3-2</div><div class="t">초등 수학 3-2</div><div class="m">김저자 · 예시출판</div></div>
+        <div class="book"><div class="cover c4"><em>샘플북스</em>사고력 연산</div><div class="t">사고력 연산 C단계</div><div class="m">이저자 · 샘플북스</div></div>
+        <div class="book"><div class="cover c3"><em>샘플북스</em>도형 탐험</div><div class="t">도형 탐험</div><div class="m">박저자 · 샘플북스</div></div>
+      </div>
+    </div>
+
+    <div class="subject">
+      <div class="subject-head"><h2>영어</h2><small>3권</small></div>
+      <div class="books">
+        <div class="book"><div class="cover c4"><em>Sample Press</em>Reading Steps 3</div><div class="t">Reading Steps 3</div><div class="m">J. Writer · Sample Press</div></div>
+        <div class="book"><div class="cover c2"><em>Sample Press</em>Grammar Garden</div><div class="t">Grammar Garden</div><div class="m">A. Author · Sample Press</div></div>
+        <div class="book"><div class="cover c1"><em>예시출판</em>파닉스 완성</div><div class="t">파닉스 완성</div><div class="m">최저자 · 예시출판</div></div>
+      </div>
+    </div>
+
+    <div class="subject">
+      <div class="subject-head"><h2>한자</h2><small>2권</small></div>
+      <div class="books">
+        <div class="book"><div class="cover c5"><em>예시출판</em>한자 6급 따라쓰기</div><div class="t">한자 6급 따라쓰기</div><div class="m">정저자 · 예시출판</div></div>
+        <div class="book"><div class="cover c6"><em>샘플북스</em>한자 어휘 100</div><div class="t">한자 어휘 100</div><div class="m">한저자 · 샘플북스</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. EXAMS -->
+<p class="label">03 — 시험평가</p>
+<section class="board">
+  <nav class="nav"><div class="logo"><i></i>David's Homeschool</div>
+    <div class="menu"><a>홈</a><a>커리큘럼</a><a class="on">시험평가</a><a>연혁</a></div></nav>
+  <div class="page">
+    <div class="eyebrow">ASSESSMENTS</div>
+    <h1>시험평가</h1>
+    <p class="sub">모든 시험 결과는 연혁 그래프에 자동으로 표시됩니다.</p>
+    <div class="summary">
+      <div class="sum h"><div class="k">한자 자격증</div><div class="v">6급</div><div class="d">최근 2025.06 · 누적 3회 합격</div></div>
+      <div class="sum e"><div class="k">영어 시험</div><div class="v">Level 3</div><div class="d">최근 2026.07 · 누적 3회</div></div>
+      <div class="sum m"><div class="k">수학 시험</div><div class="v">인증 2회</div><div class="d">최근 2025.11 · 장려상 1회</div></div>
+    </div>
+    <div class="chips" style="margin-top:32px"><span class="chip on">전체</span><span class="chip">한자</span><span class="chip">영어</span><span class="chip">수학</span></div>
+    <table>
+      <tr><th>구분</th><th>응시일</th><th>시험명</th><th>급수 · 점수</th><th>결과</th><th>연혁</th></tr>
+      <tr><td><span class="badge b-e">영어</span></td><td>2026.07.12</td><td>영어 인증시험</td><td>Level 3 · 92점</td><td class="pass">합격</td><td class="tl">● 표시됨</td></tr>
+      <tr><td><span class="badge b-m">수학</span></td><td>2025.11.20</td><td>수학 학력 인증</td><td>3학년 · 95점</td><td class="pass">인증</td><td class="tl">● 표시됨</td></tr>
+      <tr><td><span class="badge b-h">한자</span></td><td>2025.06.08</td><td>한자능력검정</td><td>6급 · 86/90</td><td class="pass">합격</td><td class="tl">● 표시됨</td></tr>
+      <tr><td><span class="badge b-e">영어</span></td><td>2024.10.05</td><td>영어 인증시험</td><td>Level 2 · 88점</td><td class="pass">합격</td><td class="tl">● 표시됨</td></tr>
+      <tr><td><span class="badge b-m">수학</span></td><td>2024.04.14</td><td>수학 경시대회</td><td>—</td><td class="pass">장려상</td><td class="tl">● 표시됨</td></tr>
+      <tr><td><span class="badge b-h">한자</span></td><td>2023.11.18</td><td>한자능력검정</td><td>7급 · 64/70</td><td class="pass">합격</td><td class="tl">● 표시됨</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 4. TIMELINE -->
+<p class="label">04 — 연혁 (우상향 라인 그래프 + 연도별 연대기)</p>
+<section class="board">
+  <nav class="nav"><div class="logo"><i></i>David's Homeschool</div>
+    <div class="menu"><a>홈</a><a>커리큘럼</a><a>시험평가</a><a class="on">연혁</a></div></nav>
+  <div class="page">
+    <div class="eyebrow">HISTORY</div>
+    <h1>연혁</h1>
+    <p class="sub">기록이 쌓일수록 그래프가 올라갑니다. 점마다 그 시점의 성취가 표시돼요.</p>
+
+    <div class="chart">
+      <div class="legend">
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#fff" stroke="#7C3AED" stroke-width="3"/></svg>마일스톤</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#C026D3"/></svg>한자</span>
+        <span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" rx="2" fill="#4F46E5"/></svg>영어</span>
+        <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" fill="#0D9488" transform="rotate(45 7 7)"/></svg>수학</span>
+      </div>
+      <svg viewBox="0 0 1120 440" width="1120" height="440" style="display:block;margin-top:8px">
+        <defs>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8B5CF6" stop-opacity=".28"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- grid -->
+        <g stroke="#EDE9FE" stroke-width="1">
+          <line x1="80" y1="380" x2="1080" y2="380" stroke="#DDD6FE"/>
+          <line x1="80" y1="40" x2="80" y2="380"/><line x1="280" y1="40" x2="280" y2="380"/><line x1="480" y1="40" x2="480" y2="380"/>
+          <line x1="680" y1="40" x2="680" y2="380"/><line x1="880" y1="40" x2="880" y2="380"/>
+          <line x1="1080" y1="40" x2="1080" y2="380" stroke-dasharray="4 4"/>
+        </g>
+        <g font-size="14" font-weight="700" fill="#6B6880" text-anchor="middle">
+          <text x="80" y="408">2022</text><text x="280" y="408">2023</text><text x="480" y="408">2024</text>
+          <text x="680" y="408">2025</text><text x="880" y="408">2026</text><text x="1080" y="408" fill="#C4B5FD">2027</text>
+        </g>
+        <text x="20" y="48" font-size="12" fill="#6B6880" font-weight="600">누적</text>
+        <!-- area + line -->
+        <path d="M113,344 L247,308 L347,272 L447,236 L530,200 L630,164 L763,128 L847,92 L980,56 L980,380 L113,380 Z" fill="url(#area)"/>
+        <polyline points="113,344 247,308 347,272 447,236 530,200 630,164 763,128 847,92 980,56" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- points -->
+        <circle cx="113" cy="344" r="8" fill="#fff" stroke="#7C3AED" stroke-width="4"/>
+        <circle cx="247" cy="308" r="8" fill="#C026D3" stroke="#fff" stroke-width="3"/>
+        <rect x="339" y="264" width="16" height="16" rx="3" fill="#4F46E5" stroke="#fff" stroke-width="3"/>
+        <circle cx="447" cy="236" r="8" fill="#C026D3" stroke="#fff" stroke-width="3"/>
+        <rect x="523" y="193" width="14" height="14" fill="#0D9488" stroke="#fff" stroke-width="3" transform="rotate(45 530 200)"/>
+        <rect x="622" y="156" width="16" height="16" rx="3" fill="#4F46E5" stroke="#fff" stroke-width="3"/>
+        <circle cx="763" cy="128" r="8" fill="#C026D3" stroke="#fff" stroke-width="3"/>
+        <rect x="840" y="85" width="14" height="14" fill="#0D9488" stroke="#fff" stroke-width="3" transform="rotate(45 847 92)"/>
+        <rect x="972" y="48" width="16" height="16" rx="3" fill="#4F46E5" stroke="#fff" stroke-width="3"/>
+        <!-- labels (alternate above/below) -->
+        <g font-size="13" font-weight="700" fill="#1E1B2E" text-anchor="middle">
+          <text x="113" y="322">홈스쿨 시작</text>
+          <text x="247" y="338">한자 8급</text>
+          <text x="347" y="250">영어 Lv.1</text>
+          <text x="447" y="266">한자 7급</text>
+          <text x="530" y="178">수학 경시 장려</text>
+          <text x="630" y="194">영어 Lv.2</text>
+          <text x="763" y="106">한자 6급</text>
+          <text x="847" y="122">수학 인증</text>
+          <text x="980" y="34">영어 Lv.3</text>
+        </g>
+        <!-- hover tooltip example -->
+        <g transform="translate(790,150)">
+          <rect width="190" height="64" rx="10" fill="#1E1B2E"/>
+          <text x="14" y="26" font-size="12" fill="#C4B5FD" font-weight="600">2025.06.08 · 한자</text>
+          <text x="14" y="48" font-size="14" fill="#fff" font-weight="700">한자능력검정 6급 합격</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="years">
+      <div class="year">2026</div>
+      <div class="events">
+        <div class="ev"><span class="date">07.12</span><span class="what">영어 인증시험 Level 3 합격</span><span class="badge b-e">영어</span></div>
+        <div class="ev"><span class="date">03.02</span><span class="what">4학년 과정 시작 · 과학 실험 프로젝트</span></div>
+      </div>
+      <div class="year">2025</div>
+      <div class="events">
+        <div class="ev"><span class="date">11.20</span><span class="what">수학 학력 인증</span><span class="badge b-m">수학</span></div>
+        <div class="ev"><span class="date">06.08</span><span class="what">한자능력검정 6급 합격</span><span class="badge b-h">한자</span></div>
+        <div class="ev"><span class="date">03.03</span><span class="what">3학년 과정 시작</span></div>
+      </div>
+      <div class="year">2024</div>
+      <div class="events">
+        <div class="ev"><span class="date">10.05</span><span class="what">영어 인증시험 Level 2 합격</span><span class="badge b-e">영어</span></div>
+        <div class="ev"><span class="date">04.14</span><span class="what">수학 경시대회 장려상</span><span class="badge b-m">수학</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
