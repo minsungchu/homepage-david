@@ -8,7 +8,7 @@ export type Book = {
   title: string;
   author: string;
   publisher: string;
-  cover: string; // 알라딘 표지 이미지
+  cover: string; // public 기준 경로: /covers/<ISBN13>.jpg (scripts/add-cover.sh 로 추가)
 };
 
 export type Filter = {
@@ -39,7 +39,7 @@ export const BOOKS: Book[] = [
     title: "디딤돌 초등 수학 응용 5-1",
     author: "디딤돌 초등 편집부",
     publisher: "디딤돌",
-    cover: "https://image.aladin.co.kr/product/40149/76/cover500/8926168263_1.jpg",
+    cover: "/covers/9788926168264.jpg",
   },
   {
     grade: 5,
@@ -48,7 +48,7 @@ export const BOOKS: Book[] = [
     title: "원리셈 초등 4학년 4 - 소수의 덧셈과 뺄셈",
     author: "천종현",
     publisher: "천종현수학연구소",
-    cover: "https://image.aladin.co.kr/product/31064/31/cover500/k032831525_1.jpg",
+    cover: "/covers/9791160123364.jpg",
   },
   {
     grade: 5,
@@ -57,7 +57,7 @@ export const BOOKS: Book[] = [
     title: "점프 왕수학 최상위 5-1",
     author: "박명전",
     publisher: "에듀왕",
-    cover: "https://image.aladin.co.kr/product/36943/80/cover500/8925927837_1.jpg",
+    cover: "/covers/9788925927831.jpg",
   },
   {
     grade: 5,
@@ -66,7 +66,7 @@ export const BOOKS: Book[] = [
     title: "안쌤의 STEAM+ 창의사고력 수학 100제 초등 5학년",
     author: "안쌤 영재교육연구소",
     publisher: "시대에듀",
-    cover: "https://image.aladin.co.kr/product/36222/75/cover500/k212038601_1.jpg",
+    cover: "/covers/9791138391542.jpg",
   },
   {
     grade: 5,
@@ -75,7 +75,7 @@ export const BOOKS: Book[] = [
     title: "HIGH TOP 하이탑 초등 과학 6-1",
     author: "동아출판 편집부",
     publisher: "동아출판",
-    cover: "https://image.aladin.co.kr/product/37336/89/cover500/8900486519_1.jpg",
+    cover: "/covers/9788900486513.jpg",
   },
   {
     grade: 5,
@@ -84,6 +84,6 @@ export const BOOKS: Book[] = [
     title: "안쌤의 STEAM+ 창의사고력 과학 100제 초등 5학년",
     author: "안쌤 영재교육연구소",
     publisher: "시대에듀",
-    cover: "https://image.aladin.co.kr/product/36209/16/cover500/k482038306_1.jpg",
+    cover: "/covers/9791138391535.jpg",
   },
 ];

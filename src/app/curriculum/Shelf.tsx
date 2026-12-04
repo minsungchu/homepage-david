@@ -79,7 +79,7 @@ export function Shelf() {
             {books.map((b) => (
               <article key={b.title}>
                 <Image
-                  src={b.cover}
+                  src={process.env.BASE_PATH + b.cover}
                   alt={`${b.title} 표지`}
                   width={500}
                   height={667}
