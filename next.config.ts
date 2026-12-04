@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 // 정적 export는 cacheComponents·이미지 최적화를 지원하지 않는다.
 const nextConfig: NextConfig = {
   output: "export",
+  trailingSlash: true,
   basePath: "/homepage-david",
   images: { unoptimized: true },
   turbopack: {
