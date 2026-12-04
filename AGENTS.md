@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## 디자인 백브리핑
+
+UI를 만들거나 바꾸는 작업은 [design/README.md](design/README.md)의 백브리핑 규칙을 따른다: 커밋 전에 Figma 시안과 비교하고, 의도한 차이는 Figma에 반영한 뒤 로그에 기록한다.
