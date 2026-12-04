@@ -47,7 +47,10 @@
   .more { margin-top:16px; font-size:14px; font-weight:700; color:var(--v600); }
 
   /* curriculum */
-  .seg { display:flex; gap:6px; background:var(--v100); padding:6px; border-radius:14px; width:max-content; margin-top:28px; }
+  .filters { display:flex; gap:12px; align-items:center; margin-top:28px; }
+  .seg { display:flex; gap:6px; background:var(--v100); padding:6px; border-radius:14px; width:max-content; }
+  .seg.sem { background:#fff; border:1px solid var(--v200); }
+  .seg.sem span.on { background:var(--v800); }
   .seg span { padding:10px 18px; border-radius:10px; font-weight:700; font-size:15px; color:var(--v800); }
   .seg span.on { background:var(--v600); color:#fff; box-shadow:0 2px 8px rgba(124,58,237,.35); }
   .chips { display:flex; gap:8px; margin-top:16px; }
@@ -130,15 +133,17 @@
   <div class="page">
     <div class="eyebrow">CURRICULUM</div>
     <h1>교과 과정 커리큘럼</h1>
-    <p class="sub">학년을 고르면 과목별로 사용한 교재가 표시됩니다.</p>
-    <div class="seg"><span>1학년</span><span>2학년</span><span class="on">3학년</span><span>4학년</span><span>5학년</span><span>6학년</span></div>
+    <p class="sub">학년과 학기를 고르면 과목별로 사용한 교재가 표시됩니다.</p>
+    <div class="filters">
+      <div class="seg"><span>1학년</span><span>2학년</span><span class="on">3학년</span><span>4학년</span><span>5학년</span><span>6학년</span></div>
+      <div class="seg sem"><span>전체</span><span class="on">1학기</span><span>2학기</span></div>
+    </div>
     <div class="chips"><span class="chip on">전체</span><span class="chip">국어</span><span class="chip">수학</span><span class="chip">영어</span><span class="chip">과학</span><span class="chip">한자</span></div>
 
     <div class="subject">
-      <div class="subject-head"><h2>수학</h2><small>4권</small></div>
+      <div class="subject-head"><h2>수학</h2><small>3권</small></div>
       <div class="books">
         <div class="book"><div class="cover c1"><em>예시출판</em>초등 수학 3-1</div><div class="t">초등 수학 3-1</div><div class="m">김저자 · 예시출판</div></div>
-        <div class="book"><div class="cover c2"><em>예시출판</em>초등 수학 3-2</div><div class="t">초등 수학 3-2</div><div class="m">김저자 · 예시출판</div></div>
         <div class="book"><div class="cover c4"><em>샘플북스</em>사고력 연산</div><div class="t">사고력 연산 C단계</div><div class="m">이저자 · 샘플북스</div></div>
         <div class="book"><div class="cover c3"><em>샘플북스</em>도형 탐험</div><div class="t">도형 탐험</div><div class="m">박저자 · 샘플북스</div></div>
       </div>
