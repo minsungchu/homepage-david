@@ -59,4 +59,13 @@ export const BOOKS: Book[] = [
     publisher: "시대에듀",
     cover: "https://image.aladin.co.kr/product/36222/75/cover500/k212038601_1.jpg",
   },
+  {
+    grade: 5,
+    semester: 1,
+    subject: "수학",
+    title: "점프 왕수학 최상위 5-1",
+    author: "박명전",
+    publisher: "에듀왕",
+    cover: "https://image.aladin.co.kr/product/36943/80/cover500/8925927837_1.jpg",
+  },
 ];
