@@ -36,10 +36,10 @@ export const BOOKS: Book[] = [
     grade: 5,
     semester: 1,
     subject: "수학",
-    title: "디딤돌 초등 수학 응용 5-1",
+    title: "디딤돌 초등 수학 기본+응용 5-1",
     author: "디딤돌 초등 편집부",
     publisher: "디딤돌",
-    cover: "/covers/9788926168264.jpg",
+    cover: "/covers/9788926168363.jpg",
   },
   {
     grade: 5,
