@@ -13,12 +13,12 @@ const MENU = [
 export function Nav() {
   const pathname = usePathname();
   return (
-    <nav className="flex h-18 items-center justify-between border-b border-line bg-white px-12">
-      <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold text-violet-900">
-        <i className="block size-8 rounded-[10px] bg-linear-135 from-violet-500 to-violet-800" />
+    <nav className="flex flex-col border-b border-line bg-white md:h-18 md:flex-row md:items-center md:justify-between md:px-12">
+      <Link href="/" className="flex items-center gap-2.5 px-5 pt-3.5 pb-1.5 text-base font-extrabold text-violet-900 md:p-0 md:text-lg">
+        <i className="block size-7 rounded-[10px] md:size-8 bg-linear-135 from-violet-500 to-violet-800" />
         David&apos;s Homeschool
       </Link>
-      <div className="flex gap-2">
+      <div className="flex gap-1 px-3 pt-1 pb-2.5 md:gap-2 md:p-0">
         {MENU.map(({ href, label }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (

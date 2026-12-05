@@ -33,10 +33,10 @@ export function Shelf() {
 
   return (
     <>
-      <div className="mt-7 flex items-center gap-3">
-        <div className="flex gap-1.5 rounded-[14px] bg-violet-100 p-1.5">
+      <div className="mt-7 flex flex-col items-start gap-2.5 md:flex-row md:items-center md:gap-3">
+        <div className="flex w-full gap-0.5 rounded-[14px] bg-violet-100 p-1.5 md:w-auto md:gap-1.5">
           {GRADES.map((g) => (
-            <Seg key={g} href={href({ grade: g })} on={f.grade === g} tone="bg-violet-600">
+            <Seg key={g} href={href({ grade: g })} on={f.grade === g} tone="bg-violet-600" grow>
               {g}학년
             </Seg>
           ))}
@@ -49,7 +49,7 @@ export function Shelf() {
           ))}
         </div>
       </div>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 md:mt-4">
         {(["all", ...SUBJECTS] as const).map((s) => (
           <Link
             key={s}
@@ -70,12 +70,12 @@ export function Shelf() {
         </p>
       )}
       {groups.map(([subject, books]) => (
-        <section key={subject} className="mt-10">
+        <section key={subject} className="mt-8 md:mt-10">
           <div className="flex items-baseline gap-3 border-b-2 border-violet-100 pb-3">
-            <h2 className="text-[22px] font-extrabold tracking-[-.01em]">{subject}</h2>
+            <h2 className="text-xl md:text-[22px] font-extrabold tracking-[-.01em]">{subject}</h2>
             <small className="text-sm text-muted">{books.length}권</small>
           </div>
-          <div className="mt-5 grid grid-cols-6 gap-5">
+          <div className="mt-4 grid grid-cols-2 gap-3 md:mt-5 md:grid-cols-6 md:gap-5">
             {books.map((b) => (
               <article key={b.title}>
                 <Image
@@ -98,13 +98,13 @@ export function Shelf() {
   );
 }
 
-function Seg({ href, on, tone, children }: { href: string; on: boolean; tone: string; children: React.ReactNode }) {
+function Seg({ href, on, tone, grow, children }: { href: string; on: boolean; tone: string; grow?: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
       scroll={false}
       aria-current={on ? "true" : undefined}
-      className={`rounded-[10px] px-[18px] py-2.5 text-[15px] font-bold ${
+      className={`rounded-[10px] py-2.5 text-[15px] font-bold ${grow ? "flex-1 text-center md:flex-none md:px-[18px]" : "px-[18px]"} ${
         on ? `${tone} text-white shadow-[0_2px_8px_rgba(124,58,237,.35)]` : "text-violet-800"
       }`}
     >
